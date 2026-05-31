@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>剑桥雅思口语 4-12</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f4f6fb; --surface: #fff; --border: #e4e8f0;
+      --primary: #3d6b9e; --primary-light: #eaf0f8; --primary-dark: #2d5280;
+      --text: #1e2d3d; --muted: #7a8799; --zh: #4a5568;
+      --radius: 12px; --shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* ── Header ── */
+    header { background: var(--primary-dark); color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(0,0,0,0.18); }
+    header h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5px; }
+    header .sub { font-size: 0.82rem; opacity: 0.75; margin-top: 2px; }
+
+    /* ── Layout ── */
+    .layout { display: flex; max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; gap: 20px; }
+
+    /* ── Sidebar ── */
+    .sidebar { width: 220px; flex-shrink: 0; }
+    .sidebar-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow); }
+    .sidebar-title { background: var(--primary-light); color: var(--primary); font-size: 0.75rem; font-weight: 700; padding: 8px 14px; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid var(--border); }
+    .filter-btn { display: block; width: 100%; text-align: left; background: none; border: none; padding: 8px 14px; cursor: pointer; font-size: 0.88rem; color: var(--text); transition: all 0.15s; border-bottom: 1px solid var(--border); }
+    .filter-btn:last-child { border-bottom: none; }
+    .filter-btn:hover { background: var(--primary-light); color: var(--primary); }
+    .filter-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    /* ── Search ── */
+    .search-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .search-box input { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+    .search-box input:focus { border-color: var(--primary); }
+
+    /* ── Main content ── */
+    .main { flex: 1; min-width: 0; }
+    .stats { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+
+    /* ── Section card ── */
+    .sec-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; box-shadow: var(--shadow); overflow: hidden; }
+    .sec-title { background: var(--primary); color: #fff; padding: 12px 18px; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+    .sec-title .part-badge { background: rgba(255,255,255,0.22); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 600; }
+
+    /* ── Question ── */
+    .question-wrap { padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--primary-light); }
+    .q-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--primary); font-weight: 700; margin-bottom: 8px; }
+    .q-pair { margin-bottom: 6px; border-left: 3px solid #c5d5e8; padding-left: 10px; }
+    .q-pair:last-child { margin-bottom: 0; }
+    .q-en-line { font-size: 0.95rem; color: var(--text); font-weight: 500; line-height: 1.6; }
+    .q-zh-line { font-size: 0.87rem; color: var(--primary-dark); line-height: 1.5; margin-top: 2px; }
+
+    /* ── Answer content ── */
+    .answer-wrap { padding: 14px 18px 16px; }
+    .a-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+    .pair { margin-bottom: 14px; border-left: 3px solid var(--border); padding-left: 12px; transition: border-color 0.2s; }
+    .pair:hover { border-left-color: var(--primary); }
+    .pair:last-child { margin-bottom: 0; }
+    .pair-en { font-size: 0.91rem; color: var(--text); line-height: 1.7; margin-bottom: 4px; display: flex; gap: 8px; align-items: flex-start; }
+    .pair-zh { font-size: 0.87rem; color: var(--zh); line-height: 1.65; }
+    .spk { background: none; border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; cursor: pointer; color: var(--muted); display: inline-flex; align-items: center; flex-shrink: 0; transition: all 0.15s; margin-top: 2px; }
+    .spk:hover { border-color: var(--primary); color: var(--primary); }
+    .spk.on { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+    /* ── Pagination ── */
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 20px; flex-wrap: wrap; }
+    .pgb { border: 1.5px solid var(--border); background: var(--surface); color: var(--text); padding: 6px 13px; border-radius: 7px; cursor: pointer; font-size: 0.87rem; transition: all 0.2s; min-width: 38px; text-align: center; }
+    .pgb:hover:not([disabled]) { border-color: var(--primary); color: var(--primary); }
+    .pgb.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pgb[disabled] { opacity: 0.35; cursor: default; }
+    .dots { color: var(--muted); font-size: 0.85rem; }
+
+    .empty { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 0.95rem; }
+    .loading { text-align: center; padding: 80px 20px; color: var(--muted); }
+    .spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 700px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .sidebar-section { display: flex; flex-wrap: wrap; }
+      .sidebar-title { width: 100%; }
+      .filter-btn { width: auto; border: 1px solid var(--border); border-radius: 6px; margin: 4px; padding: 5px 10px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="h1">📚 剑桥雅思口语 4–12</div>
+    <div class="sub">Cambridge IELTS Speaking Practice</div>
+  </div>
+  <span id="totalCount" style="font-size:0.82rem;opacity:0.8">加载中…</span>
+</header>
+
+<div class="layout">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="搜索题目或内容…" autocomplete="off"/>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">📖 册数</div>
+      <div id="bookFilter"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">📝 Part</div>
+      <div id="partFilter">
+        <button class="filter-btn active" data-part="0">全部</button>
+        <button class="filter-btn" data-part="1">Part 1</button>
+        <button class="filter-btn" data-part="2">Part 2</button>
+        <button class="filter-btn" data-part="3">Part 3</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主内容 -->
+  <div class="main">
+    <div class="stats" id="statsBar"></div>
+    <div id="cardList"><div class="loading"><div class="spinner"></div>正在加载数据…</div></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<script>
+// ── TTS ──
+var ttsVoices = [];
+var ttsBtn = null;
+function ttsLoad() { var v = speechSynthesis.getVoices(); if (v.length) ttsVoices = v; }
+if (window.speechSynthesis) { ttsLoad(); speechSynthesis.onvoiceschanged = ttsLoad; }
+function ttsBest() {
+  return ttsVoices.find(function(v){ return v.name==='Google US English'; })
+    || ttsVoices.find(function(v){ return v.lang==='en-US'; })
+    || ttsVoices.find(function(v){ return v.lang.startsWith('en'); }) || null;
+}
+function ttsSpeak(text, btn) {
+  if (!window.speechSynthesis) return;
+  if (ttsBtn === btn) { speechSynthesis.cancel(); btn.classList.remove('on'); ttsBtn=null; return; }
+  speechSynthesis.cancel();
+  if (ttsBtn) { ttsBtn.classList.remove('on'); ttsBtn=null; }
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=0.9;
+  var best=ttsBest(); if (best) u.voice=best;
+  ttsBtn=btn; btn.classList.add('on');
+  u.onend=u.onerror=function(){ btn.classList.remove('on'); if(ttsBtn===btn) ttsBtn=null; };
+  speechSynthesis.speak(u);
+}
+
+// ── 题目翻译表（常见雅思题型） ──
+// 用 AI 预生成的题目翻译，存在数据里
+var PAGE_SIZE = 8;
+var allData = [], filtered = [], currentPage = 1;
+var curBook = 0, curPart = 0, curSearch = '';
+var speakTexts = {}, spkIdx = 0;
+
+fetch('ielts_data.json')
+  .then(function(r){ return r.json(); })
+  .then(function(data){
+    allData = data;
+    document.getElementById('totalCount').textContent = '共 ' + data.length + ' 个 Section';
+    buildBookFilter(data);
+    applyFilter();
+  })
+  .catch(function(){
+    document.getElementById('cardList').innerHTML = '<div class="loading">⚠️ 数据加载失败</div>';
+  });
+
+function buildBookFilter(data) {
+  var books = [];
+  data.forEach(function(d){ if (books.indexOf(d.book)<0) books.push(d.book); });
+  books.sort(function(a,b){return a-b;});
+  var html = '<button class="filter-btn active" data-book="0">全部</button>';
+  books.forEach(function(b){ html += '<button class="filter-btn" data-book="'+b+'">雅思 '+b+'</button>'; });
+  document.getElementById('bookFilter').innerHTML = html;
+}
+
+function applyFilter() {
+  var q = curSearch.toLowerCase();
+  filtered = allData.filter(function(d){
+    if (curBook && d.book !== curBook) return false;
+    if (curPart && d.part !== curPart) return false;
+    if (q) {
+      var haystack = d.title + ' ' + d.questions_en.join(' ') + ' ' +
+        d.content.map(function(c){ return c.en+' '+c.zh; }).join(' ');
+      return haystack.toLowerCase().includes(q);
+    }
+    return true;
+  });
+  currentPage = 1;
+  render();
+}
+
+// 筛选器事件
+document.getElementById('bookFilter').addEventListener('click', function(e){
+  var btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  curBook = parseInt(btn.getAttribute('data-book'));
+  document.querySelectorAll('#bookFilter .filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  applyFilter();
+});
+document.getElementById('partFilter').addEventListener('click', function(e){
+  var btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  curPart = parseInt(btn.getAttribute('data-part'));
+  document.querySelectorAll('#partFilter .filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  applyFilter();
+});
+document.getElementById('searchInput').addEventListener('input', function(){
+  curSearch = this.value.trim();
+  applyFilter();
+});
+
+// 朗读事件委托
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-spk]');
+  if (!btn) return;
+  var text = speakTexts[btn.getAttribute('data-spk')];
+  if (text) ttsSpeak(text, btn);
+});
+
+function mkSpk(text) {
+  var id = 'k'+(spkIdx++);
+  speakTexts[id] = text;
+  return id;
+}
+
+var spkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+
+function render() {
+  speakTexts = {}; spkIdx = 0;
+  var total = filtered.length;
+  var totalPages = Math.max(1, Math.ceil(total/PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  var pageData = filtered.slice((currentPage-1)*PAGE_SIZE, currentPage*PAGE_SIZE);
+
+  document.getElementById('statsBar').textContent =
+    '显示 ' + filtered.length + ' / ' + allData.length + ' 个 Section，第 ' + currentPage + ' / ' + totalPages + ' 页';
+
+  if (pageData.length === 0) {
+    document.getElementById('cardList').innerHTML = '<div class="empty">没有找到匹配内容</div>';
+  } else {
+    document.getElementById('cardList').innerHTML = pageData.map(buildCard).join('');
+  }
+  renderPagination(totalPages);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// Part 颜色
+var partColors = {1:'#3d6b9e', 2:'#2e7d5b', 3:'#7b4fa0'};
+var partNames  = {1:'Part 1 · 问答', 2:'Part 2 · 独白', 3:'Part 3 · 讨论'};
+
+function buildCard(sec) {
+  var color = partColors[sec.part] || '#3d6b9e';
+  var partName = partNames[sec.part] || 'Part '+sec.part;
+
+  // 题目区：英中逐行对照
+  var qHtml = '';
+  if (sec.questions_en && sec.questions_en.length > 0) {
+    var qPairs = '';
+    for (var qi = 0; qi < sec.questions_en.length; qi++) {
+      var qen = sec.questions_en[qi];
+      var qzh = (sec.questions_zh && sec.questions_zh[qi]) ? sec.questions_zh[qi] : '';
+      qPairs += '<div class="q-pair">';
+      qPairs += '<div class="q-en-line">' + esc(qen) + '</div>';
+      if (qzh) qPairs += '<div class="q-zh-line">' + esc(qzh) + '</div>';
+      qPairs += '</div>';
+    }
+    qHtml = '<div class="question-wrap"><div class="q-label">题目 Topic</div>' + qPairs + '</div>';
+  }
+
+  // 回答区
+  var aHtml = '';
+  if (sec.content && sec.content.length > 0) {
+    var pairs = sec.content.map(function(c){
+      if (!c.en && !c.zh) return '';
+      var enHtml = '';
+      if (c.en) {
+        var spkId = mkSpk(c.en);
+        enHtml = '<div class="pair-en"><button class="spk" data-spk="'+spkId+'">'+spkSvg+'</button><span>'+esc(c.en)+'</span></div>';
+      }
+      var zhHtml = c.zh ? '<div class="pair-zh">'+esc(c.zh)+'</div>' : '';
+      return '<div class="pair">'+enHtml+zhHtml+'</div>';
+    }).join('');
+    aHtml = '<div class="answer-wrap"><div class="a-label">范文 Model Answer</div>'+pairs+'</div>';
+  }
+
+  return '<div class="sec-card">' +
+    '<div class="sec-title" style="background:'+color+'">' +
+      '<span>'+esc(sec.title)+'</span>' +
+      '<span class="part-badge">'+partName+'</span>' +
+    '</div>' +
+    qHtml + aHtml +
+  '</div>';
+}
+
+function renderPagination(totalPages) {
+  var pg = document.getElementById('pagination');
+  if (totalPages <= 1) { pg.innerHTML=''; return; }
+  var h = '<button class="pgb" data-pg="'+(currentPage-1)+'" '+(currentPage===1?'disabled':'')+'>‹ 上一页</button>';
+  var delta=2, pages=[];
+  for (var i=Math.max(1,currentPage-delta); i<=Math.min(totalPages,currentPage+delta); i++) pages.push(i);
+  if (pages[0]>1){ h+='<button class="pgb" data-pg="1">1</button>'; if(pages[0]>2) h+='<span class="dots">…</span>'; }
+  pages.forEach(function(p){ h+='<button class="pgb '+(p===currentPage?'active':'')+'" data-pg="'+p+'">'+p+'</button>'; });
+  if (pages[pages.length-1]<totalPages){ if(pages[pages.length-1]<totalPages-1) h+='<span class="dots">…</span>'; h+='<button class="pgb" data-pg="'+totalPages+'">'+totalPages+'</button>'; }
+  h += '<button class="pgb" data-pg="'+(currentPage+1)+'" '+(currentPage===totalPages?'disabled':'')+'>下一页 ›</button>';
+  pg.innerHTML = h;
+}
+document.getElementById('pagination').addEventListener('click', function(e){
+  var btn = e.target.closest('.pgb');
+  if (!btn || btn.hasAttribute('disabled')) return;
+  var p = parseInt(btn.getAttribute('data-pg'));
+  if (!isNaN(p)) { currentPage=p; render(); }
+});
+</script>
+</body>
+</html>
